@@ -1,0 +1,26 @@
+Retail-Billing-System/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
+├── app.py
+│
+├── templates/
+│
+├── static/
+│   ├── css/
+│   ├── images/
+│   └── screenshots/
+│
+├── database/
+│
+└── screenshots/
+    ├── login.png
+    ├── dashboard.png
+    ├── purchases.png
+    ├── billing.png
+    ├── reports.png
+    ├── settings.png
+    ├── day-close.png
+    └── bill.png
