@@ -1,0 +1,168 @@
+```html
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Reports</title>
+
+<style>
+/* ⚠️ तुझा original CSS untouched */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6fb;
+    display: flex;
+}
+
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: linear-gradient(180deg, #4e54c8, #764ba2);
+    color: white;
+    padding: 25px;
+    position: fixed;
+}
+
+.sidebar a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    width: 100%;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.card h3 {
+    color: #777;
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 10px;
+}
+
+.table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    background: #f1f1f1;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.paid {
+    background: #e5f9e5;
+    color: green;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>Retail Pro</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/purchases">🛒 Purchases</a>
+    <a href="/transaction">🧾 Transaction</a>
+    <a href="/reports">📊 Reports</a>
+    <a href="/settings">⚙️ Settings</a>
+    <a href="/dayclose">📊 Day Close</a>
+    <a href="/logout">🔒 Logout</a>
+</div>
+
+<div class="main">
+
+<h1>Sales Reports</h1>
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Sales</h3>
+        <h2>₹ {{ total_sales }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Bills</h3>
+        <h2>{{ total_bills }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Total Profit</h3>
+        <h2 style="color:green;">₹ {{ total_profit }}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Tax Collected</h3>
+        <h2>₹ {{ tax }}</h2>
+    </div>
+</div>
+
+<div class="table-box">
+    <h2>Recent Transactions</h2>
+
+    <table>
+        <tr>
+            <th>Bill ID</th>
+            <th>Product</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td>#{{ t.id }}</td>
+            <td>{{ t.pname }}</td>
+            <td>{{ t.sale_date }}</td>
+            <td>₹ {{ t.total_amount }}</td>
+            <td><span class="paid">Paid</span></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```

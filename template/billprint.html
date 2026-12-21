@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bill</title>
+
+<style>
+body {
+    font-family: monospace;
+    width: 300px;
+    margin: auto;
+}
+
+h2, p {
+    text-align: center;
+    margin: 5px;
+}
+
+table {
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+}
+
+th {
+    border-bottom: 1px dashed black;
+}
+
+td {
+    padding: 4px 0;
+    text-align: center;
+}
+
+.total {
+    border-top: 1px dashed black;
+    margin-top: 10px;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.btn {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    background: #4e54c8;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+</style>
+
+</head>
+
+<body onload="window.print()">
+
+<h2>RETAIL PRO</h2>
+<p>Billing Receipt</p>
+<p>Date: {{ bill_date }}</p>
+
+<hr>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Qty</th>
+        <th>Rate</th>
+        <th>Disc%</th>
+        <th>Total</th>
+    </tr>
+
+    {% for i in items %}
+    <tr>
+        <td>{{ i.pname }}</td>
+        <td>{{ i.qty_sold }}</td>
+        <td>₹ {{ i.unit_price }}</td>
+        <td>{{ i.discount }}%</td>
+        <td>₹ {{ i.total_amount }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="total">
+    <p>Subtotal: ₹ {{ subtotal }}</p>
+    <p>Discount: ₹ {{ discount }}</p>
+    
+    <h3>Grand Total: ₹ {{ grand_total }}</h3>
+</div>
+
+<a href="{{ url_for('new_bill') }}" class="btn">
+    ➕ New Bill
+</a>
+
+<hr>
+<p>Thank You 🙏</p>
+
+</body>
+</html>
+

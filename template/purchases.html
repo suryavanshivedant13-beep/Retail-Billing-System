@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Purchases</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6fb;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: linear-gradient(180deg, #4e54c8, #764ba2);
+    color: white;
+    padding: 25px;
+    position: fixed;
+}
+
+.sidebar h2 { margin-bottom: 30px; }
+
+.sidebar a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    width: 100%;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Grid Form */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 100%;
+}
+
+/* Button */
+.btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: #4e54c8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #3a3f9e;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #4e54c8;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Status */
+.good { color: green; font-weight: bold; }
+.low { color: red; font-weight: bold; }
+</style>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Retail Pro</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/purchases">🛒 Purchases</a>
+    <a href="/transaction">🧾 Transaction</a>
+    <a href="/reports">📊 Reports</a>
+    <a href="/settings">⚙️ Settings</a>
+    <a href="/dayclose">📊 Day Close</a>
+    <a href="/logout">🔒 Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<!-- Form -->
+<div class="card">
+    <h2>Add New Purchase / Stock</h2>
+
+    <form method="POST">
+
+        <div class="form-grid">
+            <input type="text" name="pname" placeholder="Product Name" required>
+
+            <select name="category">
+                <option>Electronics</option>
+                <option>General Store</option>
+                <option>Grocery</option>
+                <option>Cloth Shop</option>
+                <option>Jewellery</option>
+                <option>Toy</option>
+            </select>
+
+            <!-- 🔥 Auto barcode (user la nahi dakhavnar) -->
+            
+            <input type="number" name="cost" placeholder="Cost Price" required>
+            <input type="number" name="mrp" placeholder="Selling Price" required>
+            <input type="number" name="qty" placeholder="Quantity" required>
+        </div>
+
+        <button class="btn">Update Inventory</button>
+
+    </form>
+    
+</div>
+
+<!-- Table -->
+<div class="card">
+    <h2>Recent Inventory</h2>
+
+   <table>
+    <tr>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Cost</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th>Print</th> <!-- 🔥 new -->
+    </tr>
+
+    {% for p in products %}
+    <tr>
+        <td>{{ p.pname }}</td>
+        <td>{{ p.category }}</td>
+        <td>₹ {{ p.cost_price }}</td>
+        <td>₹ {{ p.selling_price }}</td>
+        <td>{{ p.stock_qty }}</td>
+
+        <td>
+            {% if p.stock_qty > 5 %}
+                <span class="good">In Stock</span>
+            {% else %}
+                <span class="low">Low Stock</span>
+            {% endif %}
+        </td>
+
+        <!-- 🔥 इथे add कर -->
+        <td>
+            <a href="/print_barcode/{{ p.id }}" class="btn btn-success btn-sm">
+                🖨️ Print
+            </a>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

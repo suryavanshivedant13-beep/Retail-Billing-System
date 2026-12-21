@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Settings</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6fb;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: linear-gradient(180deg, #4e54c8, #764ba2);
+    color: white;
+    padding: 25px;
+    position: fixed;
+}
+
+.sidebar a {
+    display: block;
+    color: rgba(255,255,255,0.8);
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 250px;
+    padding: 30px;
+    width: 100%;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+/* Inputs */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.green { background: #28a745; color: white; }
+.blue { background: #4e54c8; color: white; }
+.red { background: #ff4d4d; color: white; }
+
+/* Danger Box */
+.danger {
+    border: 1px solid red;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Retail Pro</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/purchases">🛒 Purchases</a>
+    <a href="/transaction">🧾 Transaction</a>
+    <a href="/reports">📊 Reports</a>
+    <a href="/settings">⚙️ Settings</a>
+    <a href="/logout">🔒 Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<h1>System Settings</h1>
+
+<div class="grid">
+
+<!-- LEFT -->
+<div class="card">
+    <h3>🏪 Shop Profile</h3>
+
+    <form method="POST">
+
+        <label>Shop Name</label>
+        <input type="text" name="shop_name" value="{{ shop_name }}">
+
+        <label>GST Number</label>
+        <input type="text" name="gst">
+
+        <label>Phone Number</label>
+        <input type="text" name="phone">
+
+        <label>Address</label>
+        <textarea name="address"></textarea>
+
+        <button class="btn green">Update Profile</button>
+
+    </form>
+</div>
+
+<!-- RIGHT -->
+<div class="card">
+
+    <h3>🔐 Security</h3>
+
+    <input type="password" placeholder="New Password">
+    <button class="btn blue">Change Password</button>
+
+    <hr>
+
+    <h3>🖨️ Bill Footer</h3>
+
+    <input type="text" placeholder="Thank you message">
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

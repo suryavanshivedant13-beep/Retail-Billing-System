@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Day Close</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4e54c8, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    text-align: center;
+}
+
+/* Rows */
+.row {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.total {
+    font-weight: bold;
+    color: #4e54c8;
+    font-size: 18px;
+}
+
+/* Buttons */
+.btn {
+    display: block;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.confirm {
+    background: #4e54c8;
+    color: white;
+}
+
+.cancel {
+    border: 1px solid #ccc;
+    color: black;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>Day Close Summary</h2>
+
+<div class="row">
+    <span>Date</span>
+    <span>{{ date }}</span>
+</div>
+
+<div class="row">
+    <span>Time</span>
+    <span>{{ time }}</span>
+</div>
+
+<div class="row">
+    <span>Total Bills</span>
+    <span>{{ count }}</span>
+</div>
+
+<div class="row total">
+    <span>Total Sales</span>
+    <span>₹ {{ total }}</span>
+</div>
+
+<a href="/logout" class="btn confirm">Confirm & Logout</a>
+<a href="/dashboard" class="btn cancel">Cancel</a>
+<a href="/dayclose">📊 Day Close</a>
+
+</div>
+
+</body>
+</html>

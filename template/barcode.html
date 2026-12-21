@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sticker</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .sticker {
+            width: 180px;
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+            margin: 30px auto;
+        }
+
+        .name {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .code {
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sticker">
+
+    <div class="name">{{ items[0].pname }}</div>
+
+    <img src="{{ url_for('static', filename='barcodes/' + items[0].barcode + '.png') }}" width="140">
+
+    <div class="code">Code: {{ items[0].barcode }}</div>
+
+    <div class="price">₹ {{ items[0].selling_price }}</div>
+
+</div>
+
+</body>
+</html>

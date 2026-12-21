@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Transaction</title>
+
+
+
+<style>
+
+body {
+
+    margin: 0;
+
+    font-family: 'Poppins', sans-serif;
+
+    background: #f4f6fb;
+
+    display: flex;
+
+}
+
+
+
+/* Sidebar */
+
+.sidebar {
+
+    width: 230px;
+
+    height: 100vh;
+
+    background: linear-gradient(180deg, #4e54c8, #764ba2);
+
+    color: white;
+
+    padding: 25px;
+
+    position: fixed;
+
+}
+
+
+
+.sidebar h2 {
+
+    margin-bottom: 30px;
+
+}
+
+
+
+.sidebar a {
+
+    display: block;
+
+    color: rgba(255,255,255,0.8);
+
+    text-decoration: none;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.sidebar a:hover {
+
+    background: rgba(255,255,255,0.2);
+
+}
+
+
+
+/* Main Layout */
+
+.main {
+
+    margin-left: 250px;
+
+    padding: 30px;
+
+    display: flex;
+
+    gap: 20px;
+
+    width: 100%;
+
+}
+
+
+
+/* Left Panel */
+
+.left {
+
+    flex: 2;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+}
+
+
+
+/* Right Panel */
+
+.right {
+
+    flex: 1;
+
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+}
+
+
+
+/* Inputs */
+
+.input-row {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+
+input {
+
+    padding: 10px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    width: 100%;
+
+}
+
+
+
+/* Button */
+
+.add-btn {
+
+    margin-top: 15px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    background: #28a745;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 8px;
+
+}
+
+
+
+/* Table */
+
+table {
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    border-collapse: collapse;
+
+}
+
+
+
+th {
+
+    background: #f1f1f1;
+
+    padding: 10px;
+
+}
+
+
+
+td {
+
+    padding: 10px;
+
+    border-bottom: 1px solid #eee;
+
+}
+
+
+
+/* Bill */
+
+.summary {
+
+    margin-top: 20px;
+
+}
+
+
+
+.summary div {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin: 8px 0;
+
+}
+
+
+
+.total {
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    color: #4e54c8;
+
+}
+
+
+
+/* Print Button */
+
+.print-btn {
+
+    margin-top: 20px;
+
+    width: 100%;
+
+    padding: 15px;
+
+    background: #4e54c8;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 10px;
+
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>Retail Pro</h2>
+
+    <a href="/dashboard">🏠 Dashboard</a>
+
+    <a href="/purchases">🛒 Purchases</a>
+
+    <a href="/transaction">🧾 Transaction</a>
+
+    <a href="/reports">📊 Reports</a>
+   <a href="/settings">⚙️ Settings</a>
+   <a href="/dayclose">📊 Day Close</a>
+
+    <a href="/logout">🔒 Logout</a>
+
+</div>
+
+
+
+<!-- Main -->
+
+<div class="main">
+
+
+
+<!-- LEFT -->
+
+<div class="left">
+
+    <h2>New Transaction</h2>
+
+
+
+    <form method="POST">
+
+        <div class="input-row">
+
+    <input type="text" name="barcode" placeholder="Barcode" required>
+
+    <input type="number" name="qty_sold" value="1" required>
+
+    <input type="number" name="discount" placeholder="Discount">
+
+</div>
+
+
+
+        <button class="add-btn">+ Add Item</button>
+
+    </form>
+
+
+
+  <table class="table">
+    <thead>
+        <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td>{{ item.pname }}</td>
+            <td>{{ item.qty_sold }}</td>
+            <td>₹ {{ item.unit_price }}</td>
+            <td>₹ {{ item.total_amount }}</td>
+            <td>
+                <a href="/delete_item/{{ item.id }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Delete item?')">
+                   Remove item
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+<a href="{{ url_for('save_bill') }}" class="btn btn-success">
+    💾 Save Bill
+</a>
+
+
+
+<!-- RIGHT -->
+
+<div class="right">
+
+    <h2>Bill Details</h2>
+
+
+
+    <input type="text" placeholder="Customer Name (optional)">
+
+
+
+    <div class="summary">
+
+        <div><span>Sub Total</span><span>₹ {{ subtotal }}</span></div>
+
+
+
+        <!-- ❌ GST REMOVED -->
+
+
+
+        <div><span>Discount</span><span>- ₹ {{ discount }}</span></div>
+
+
+
+        <div class="total">
+
+            <span>Total</span>
+
+            <span>₹ {{ grand_total }}</span>
+
+        </div>
+
+    </div>
+
+
+
+    <a href="/print_bill">
+
+        <button class="print-btn">Complete & Print Bill</button>
+
+    </a>
+
+</div>
+
+
+
+</div>
+
+
+
+</body>
+
+</html>
+

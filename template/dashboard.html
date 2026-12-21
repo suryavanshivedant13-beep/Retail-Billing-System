@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7f6;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: linear-gradient(180deg, #4e54c8, #764ba2);
+    color: white;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    margin-left: 260px;
+    padding: 30px;
+    width: 100%;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Category Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Retail Pro</h2>
+    <a href="/dashboard">🏠 Dashboard</a>
+    <a href="/purchases">🛒 Purchases</a>
+    <a href="/transaction">🧾 Billing</a>
+    <a href="/settings">⚙️ Settings</a>
+    <a href="/dayclose">📊 Day Close</a>
+    <a href="/logout">🔒 Logout</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+<div class="header">
+    <h1>Welcome {{ fullname }}</h1>
+    <p>Admin Panel</p>
+</div>
+
+<!-- Categories -->
+<div class="grid">
+
+<div class="card" onclick="location.href='/transaction'">
+    <div class="icon">🛍️</div>
+    <h3>General Store</h3>
+    
+</div>
+
+<div class="card">
+    <div class="icon">💎</div>
+    <h3>Jewellery</h3>
+</div>
+
+<div class="card">
+    <div class="icon">🔌</div>
+    <h3>Electronics</h3>
+</div>
+
+<div class="card">
+    <div class="icon">👕</div>
+    <h3>Cloth Shop</h3>
+</div>
+
+<div class="card">
+    <div class="icon">🏬</div>
+    <h3>Supermarket</h3>
+</div>
+
+<div class="card">
+    <div class="icon">📚</div>
+    <h3>Stationery</h3>
+</div>
+
+<div class="card">
+    <div class="icon">🧁</div>
+    <h3>Bakery</h3>
+</div>
+
+<div class="card">
+    <div class="icon">🧸</div>
+    <h3>Toy Shop</h3>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
